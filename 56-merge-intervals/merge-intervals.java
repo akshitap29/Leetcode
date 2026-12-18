@@ -9,19 +9,15 @@ class Solution {
         {
             if(intervals[i][0]<=end)
             {
-                
                 end=Math.max(intervals[i][1],end);
             }
             else
             {
-                int[] arr={start,end};
-                result.add(arr);
-                start=intervals[i][0];
-                end=intervals[i][1];
-                
-
+               int[] arr={start,end};
+               result.add(arr);
+               start=intervals[i][0];
+               end=intervals[i][1];
             }
-            
         }
         int[] arr={start,end};
         result.add(arr);
