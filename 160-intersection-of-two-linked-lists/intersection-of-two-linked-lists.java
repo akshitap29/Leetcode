@@ -12,28 +12,14 @@
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) 
     {
-        ListNode curr1=headA;
-        ListNode curr2=headB;
-        while(curr1!=curr2)
+        ListNode pA=headA;
+        ListNode pB=headB;
+        while(pA!=pB)
         {
-            if(curr1==null)
-            {
-                curr1=headB;
-            }
-            else
-            {
-                curr1=curr1.next;
-            }
-            if(curr2==null)
-            {
-                curr2=headA;
-            }
-            else
-            {
-                curr2=curr2.next;
-            }
+           pA=(pA==null)?headB:pA.next;
+           pB=(pB==null)?headA:pB.next;
         }
-        return curr1;
-       
+        return pA;
+        
     }
 }
