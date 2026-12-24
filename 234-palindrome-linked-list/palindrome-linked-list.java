@@ -11,18 +11,29 @@
 class Solution {
     public boolean isPalindrome(ListNode head) 
     {
-        ListNode rev=null;
-        ListNode curr=head;
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast!=null && fast.next!=null)
+        {
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        if(fast!=null)
+        {
+            slow=slow.next;
+        }
+        ListNode prev=null;
+        ListNode curr=slow;
         while(curr!=null)
         {
-            ListNode newNode=new ListNode(curr.val);
-            newNode.next=rev;
-            rev=newNode;
-            curr=curr.next;
+            ListNode next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
         }
         ListNode p1=head;
-        ListNode p2=rev;
-        while(p1!=null && p2!=null)
+        ListNode p2=prev;
+        while(p2!=null)
         {
             if(p1.val!=p2.val)
             {
@@ -32,7 +43,6 @@ class Solution {
             p2=p2.next;
         }
         return true;
-
         
     }
 }
